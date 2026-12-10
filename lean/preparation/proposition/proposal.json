@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb Q[[x]]$ with $A(0)=0$.",
+      "id": "domain-and-normalization",
+      "lean_fragment": "∀ (A : PowerSeries ℚ) (a : ℕ → ℕ),\n    PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $A^{\\circ 0}(x)=x$ and $A^{\\circ(k+1)}(x)=A(A^{\\circ k}(x))$ for $k\\ge 0$.",
+      "id": "compositional-iteration",
+      "lean_fragment": "noncomputable def a396806Iterate (A : PowerSeries ℚ) : ℕ → PowerSeries ℚ\n  | 0 => PowerSeries.X\n  | k + 1 => A.subst (a396806Iterate A k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponential is the formal series $\\exp(t)=\\sum_{j\\ge 0}t^j/j!$.",
+      "id": "formal-exponential",
+      "lean_fragment": "(PowerSeries.exp ℚ).subst (a396806Iterate A 6)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(x)=x\\exp\\!\\left(A^{\\circ 6}(x)\\right).",
+      "id": "sixth-iterate-fixed-point",
+      "lean_fragment": "A = PowerSeries.X * (PowerSeries.exp ℚ).subst (a396806Iterate A 6) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 1$, the natural number $a(n)$ satisfies $a(n)=n!\\,[x^n]A(x)$, where $[x^n]A(x)$ is the ordinary coefficient of $x^n$.",
+      "id": "exponential-coefficients",
+      "lean_fragment": "(∀ n : ℕ, 1 ≤ n → (n.factorial : ℚ) * PowerSeries.coeff n A = (a n : ℚ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$, $a(n)$ is odd if and only if $n$ is odd.",
+      "id": "positive-index-oddness",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → (Odd (a n) ↔ Odd n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b93c981a623b880528f0b1673134f07c8ae8acb1",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses Hanna's full positive-index oddness equivalence in Lean, with an explicit recursion for compositional iteration and hypotheses relating rational ordinary coefficients to natural EGF coefficients.",
+      "credit": "Paul D. Hanna is credited for OEIS A396806 and its first conjecture. TrureTuring's pinned parity_iterate_six is the prior formal proof, with A_equation and fixed_unique identifying the source series.",
+      "motivation": "The conjecture determines the parity of every positive-degree EGF coefficient of the series defined implicitly by composition with its sixth iterate inside the formal exponential.",
+      "statement": "Let $a(n)$ be the coefficients of OEIS A396806 in the exponential generating function\n\n$$A(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!},\\qquad A(x)=x\\exp\\!\\left(A^{\\circ 6}(x)\\right).$$\n\nProve that for every positive integer $n$, $a(n)$ is odd if and only if $n$ is odd.",
+      "title": "Hanna’s parity conjecture for OEIS A396806"
+    },
+    "zh": {
+      "contribution": "Lean 目标显式定义复合迭代，利用阶乘把有理形式幂级数的普通系数与自然数列项对应，并保留全部正整数下标上的奇偶性双向等价。",
+      "credit": "OEIS A396806 及其第一条猜想归于 Paul D. Hanna。既有形式化解答归于 TrureTuring 的固定声明 parity_iterate_six，级数的对应由 A_equation 和 fixed_unique 确立。",
+      "motivation": "该猜想刻画 OEIS A396806 的全部正次数指数生成函数系数的奇偶性。生成函数由含自身六次复合迭代的形式指数方程确定。",
+      "statement": "设 $a(n)$ 为 OEIS A396806 的数列项，其指数生成函数满足\n\n$$A(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!},\\qquad A(x)=x\\exp\\!\\left(A^{\\circ 6}(x)\\right).$$\n\n证明对每个正整数 $n$，$a(n)$ 为奇数当且仅当 $n$ 为奇数。",
+      "title": "Hanna 的 OEIS A396806 奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101024-2E72-OEISA396806HannaParity",
+  "review_scope": {
+    "boundary_cases": "The zeroth iterate is X and degree zero of the generating series is fixed to zero. The function value a 0 plays no role. Index one is included and has EGF coefficient one in the source.",
+    "correspondence": {
+      "conclusion": "For every positive natural index n, the term a(n) is odd if and only if the index n is odd. Both directions are part of the single first conjecture.",
+      "correspondence": "The source's formal generating-function description is expressed by Lean's normalization, fixed-point and coefficient antecedents. The pinned A_equation and fixed_unique identify this series with AK 6 and the coefficient equality identifies the positive-index sequence with aK 6.",
+      "definitions": "The source sum defines exponential generating coefficients of A. The superscript denotes composition as specified by the OEIS FORMULA opening. The factorial normalization and formal exponential match the corresponding Mathlib operations.",
+      "hypotheses": "A is a rational formal series with zero constant coefficient, satisfying A = X times the formal exponential evaluated at its sixth compositional iterate. The natural-valued sequence has the factorial-scaled coefficients at every positive index.",
+      "reviewer": "site-review-joDvTD_b-QCI5gMxIv4cLbD3lrVhSkJ5PX0IbUYi-yQ",
+      "scope": "The reviewed target is the first COMMENTS conjecture for A396806. The second and third COMMENTS separately state residue patterns modulo three and six. The entry identifies the iteration and gives numerical terms. The prior formal proof is cited at its pinned TrureTuring revision.",
+      "source_statement": "Let $a(n)$ be the coefficients of OEIS A396806 in the exponential generating function\n\n$$A(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!},\\qquad A(x)=x\\exp\\!\\left(A^{\\circ 6}(x)\\right).$$\n\nProve that for every positive integer $n$, $a(n)$ is odd if and only if $n$ is odd."
+    },
+    "dependencies": "The target imports Mathlib for formal power series, substitution, exponential, factorial and oddness. The optional proof separately imports the pinned TrureTuring parity module with its fixed-point and EGF declarations.",
+    "domains": "The coefficient ring is ℚ, the sequence has values in ℕ, and the iteration and coefficient indices are natural numbers. The coefficient hypothesis and the parity conclusion both start at one.",
+    "nonvacuity": "The pinned A_equation exhibits a zero-constant-term solution AK 6 and its encoded natural sequence aK 6 gives every required coefficient. Pinned fixed_unique gives uniqueness of the normalized series.",
+    "preparer": "site-publication-b93c981a623b880528f0b1673134f07c8ae8acb1",
+    "reviewer": "site-review-joDvTD_b-QCI5gMxIv4cLbD3lrVhSkJ5PX0IbUYi-yQ",
+    "source_sha256": "3d86c439d097f72b9a9bc179dbf7d949ceebbd9e8a27d6b1177c1a4506bc708b",
+    "target_digest": "5fa911e661fac472bda6bdccc063c4063ef18a5229a69610beb007f7385da171"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396806, COMMENTS, first conjecture. FORMULA, opening line and equation (1.b) for the exponential generating function and iteration convention. OFFSET starts at 1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A396806. TrureTuring’s IterateExponentialParity.parity_iterate_six proves the parity of the coefficients of AK 6. Its A_equation and fixed_unique identify AK 6 with the exponential generating function in the entry.",
+    "revision": "b93c981a623b880528f0b1673134f07c8ae8acb1",
+    "sha256": "3d86c439d097f72b9a9bc179dbf7d949ceebbd9e8a27d6b1177c1a4506bc708b"
+  },
+  "source_digest": "3d86c439d097f72b9a9bc179dbf7d949ceebbd9e8a27d6b1177c1a4506bc708b",
+  "sources": {
+    "README.md": {
+      "sha256": "3d86c439d097f72b9a9bc179dbf7d949ceebbd9e8a27d6b1177c1a4506bc708b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def a396806Iterate (A : PowerSeries ℚ) : ℕ → PowerSeries ℚ\n  | 0 => PowerSeries.X\n  | k + 1 => A.subst (a396806Iterate A k)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℚ) (a : ℕ → ℕ),\n    PowerSeries.constantCoeff A = 0 →\n    A = PowerSeries.X * (PowerSeries.exp ℚ).subst (a396806Iterate A 6) →\n    (∀ n : ℕ, 1 ≤ n → (n.factorial : ℚ) * PowerSeries.coeff n A = (a n : ℚ)) →\n    ∀ n : ℕ, 1 ≤ n → (Odd (a n) ↔ Odd n)\n",
+    "state": "preparing",
+    "target_digest": "5fa911e661fac472bda6bdccc063c4063ef18a5229a69610beb007f7385da171"
+  },
+  "target_id": "proposition"
+}
