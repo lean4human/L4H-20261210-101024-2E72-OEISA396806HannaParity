@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is fixed for the series. The function value a 0 is unconstrained and neither the coefficient condition nor the parity claim uses it.",
+      "clause": "domain-and-normalization",
+      "conclusion": "The parity claim then concerns the positive-index coefficients of any normalized pair satisfying the complete defining data.",
+      "definitions": "PowerSeries ℚ is the rational formal series ring, and evaluating at zero is represented by taking the constant coefficient.",
+      "dependencies": "The target uses Mathlib's rational power series and constant coefficient. The upstream existence declaration witnesses the normalization separately.",
+      "hypotheses": "The displayed sum in OEIS FORMULA starts at degree one, so requiring constantCoeff A = 0 makes its normalization explicit.",
+      "nonvacuity": "The registered A_equation gives a normalized solution AK 6 and aK 6 supplies its natural-valued EGF coefficients.",
+      "quantifiers": "The target ranges over every rational formal series A and every natural-valued coefficient function a, before imposing the defining equations.",
+      "scope_and_credit": "OEIS A396806 FORMULA opening and EXAMPLE give the degree-one start. Hanna's parity claim is the first COMMENT.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The branch at k = 0 is the identity series, so the first successor is A composed with the identity.",
+      "clause": "compositional-iteration",
+      "conclusion": "The sixth value of this recursion is the six-fold composition used in equation (1.b) of the entry.",
+      "definitions": "PowerSeries.X is the identity under substitution. A.subst applied to the preceding iterate places A outside that iterate.",
+      "dependencies": "The recursion uses Mathlib's PowerSeries.X and substitution. The proposed solution uses the upstream iterateComp at the fixed index six.",
+      "hypotheses": "The retained zero-constant-coefficient hypothesis makes formal substitutions meaningful, and every iterate has zero constant coefficient.",
+      "nonvacuity": "The recursive definition determines each natural iterate, and the normalized series AK 6 is a witness used in the registered equation.",
+      "quantifiers": "The index k runs over the natural numbers in both branches of the Lean recursion, starting with zero.",
+      "scope_and_credit": "The OEIS FORMULA opening explicitly interprets A^n(x) as the n-th iterate, and the frozen README spells out the composition recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The j = 0 term is one. In the normalized substitution, all positive powers of the substituted series have zero constant coefficient.",
+      "clause": "formal-exponential",
+      "conclusion": "The substituted series supplies the exponential factor of the defining equation in both the README and the Lean target.",
+      "definitions": "The coefficient of t^j in Mathlib's formal exponential over ℚ is 1/j!, in agreement with the frozen displayed notation.",
+      "dependencies": "The target uses PowerSeries.exp ℚ and PowerSeries.subst. The archived module also uses coeff_exp and eCoeff_exp for this same exponential.",
+      "hypotheses": "Since A has zero constant coefficient, substituting its sixth iterate into the formal exponential is defined coefficientwise.",
+      "nonvacuity": "The power series AK 6 satisfies the equation with this formal exponential by the pinned A_equation declaration.",
+      "quantifiers": "The formal exponential has a coefficient in every natural degree j starting at zero and is substituted at the sixth iterate.",
+      "scope_and_credit": "OEIS equation (1.b) supplies the exponential factor and the README makes explicit its rational formal-power-series interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplication by X forces the constant coefficient to vanish, and the constant term one of the exponential gives degree-one coefficient one.",
+      "clause": "sixth-iterate-fixed-point",
+      "conclusion": "The equation selects the series in FORMULA (1.b). The pinned uniqueness declaration identifies every normalized solution with AK 6.",
+      "definitions": "The right-hand side multiplies by the indeterminate X after substituting the sixth compositional iterate into the formal exponential.",
+      "dependencies": "The formal operations come from Mathlib. For the target-to-upstream identification the citation uses A_equation and fixed_unique.",
+      "hypotheses": "The equation is read in the same rational power series ring as its normalization and the identities defining its EGF coefficients.",
+      "nonvacuity": "A_equation at six supplies a series satisfying the equation. The EXAMPLE section also lists the initial EGF terms starting with x.",
+      "quantifiers": "For every admissible series A, the entire series equality is an antecedent. The iterate parameter in this equation is the fixed numeral six.",
+      "scope_and_credit": "The equation appears as OEIS A396806 FORMULA (1.b) and is reproduced in the frozen original statement beside the EGF expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OEIS OFFSET is one and the target coefficient identity starts at one. At index one the factorial is one and the source gives a(1) = 1.",
+      "clause": "exponential-coefficients",
+      "conclusion": "Reversing the sides of the equality gives the frozen definition of a(n). Equality of the rational casts also identifies the natural coefficients.",
+      "definitions": "PowerSeries.coeff n A is the ordinary coefficient of x^n. Multiplying it by n! recovers the EGF coefficient from the source expansion.",
+      "dependencies": "The reviewed target uses Nat.factorial, the natural-to-rational cast and PowerSeries.coeff. The proof citation uses eCoeff_encode for AK 6.",
+      "hypotheses": "The source sequence takes nonnegative integer values. Its Lean values are naturals cast to ℚ for comparison with scaled rational coefficients.",
+      "nonvacuity": "The canonical series AK 6 encodes the natural sequence aK 6, so its factorial-scaled coefficients realize the hypotheses at all positive indices.",
+      "quantifiers": "The coefficient identity is assumed for every positive natural n for the same series A and sequence a in the outer binders.",
+      "scope_and_credit": "The EGF sum is in the opening of OEIS FORMULA, OFFSET fixes the start, and KEYWORD nonn identifies the sequence as nonnegative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is included, matching OFFSET and the first value a(1) = 1. Index zero is outside both the source conclusion and the Lean conclusion.",
+      "clause": "positive-index-oddness",
+      "conclusion": "The equivalence preserves both implications. Odd coefficients occur at odd positive indices, and every odd positive index has an odd coefficient.",
+      "definitions": "Odd (a n) is oddness of the natural EGF coefficient, while Odd n is oddness of its natural index.",
+      "dependencies": "Mathlib Odd expresses the two parity predicates. At the pinned revision parity_iterate_six supplies this equivalence after coefficient identification.",
+      "hypotheses": "The conclusion follows under the normalization, sixth-iterate fixed-point equation and positive-index EGF identities stated above.",
+      "nonvacuity": "The normalized canonical series and natural sequence satisfy the antecedents, and the conclusion applies to every positive index of that pair.",
+      "quantifiers": "The conclusion is universally quantified over natural indices with 1 ≤ n, exactly the set of positive integers in the source comment.",
+      "scope_and_credit": "Paul D. Hanna's first OEIS COMMENT is the conjecture reviewed here. The team theorem is separately credited, and COMMENTS two and three have separate scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f9d29c7e0af09db54b61205d3f1ffab68ed97c9c15584f413808ffb97d99b7af",
+  "repository": "lean4human/L4H-20261210-101024-2E72-OEISA396806HannaParity",
+  "reviewer_operation": "site-review-joDvTD_b-QCI5gMxIv4cLbD3lrVhSkJ5PX0IbUYi-yQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A396806 supplies the index start in OFFSET, the two-way parity assertion in the first COMMENTS line, and the EGF and iteration convention in the FORMULA opening and equation (1.b). The frozen manuscript and Lean target preserve the zero constant term, rational formal exponential, all positive natural EGF coefficients, the fixed iterate count six and both directions of the oddness equivalence. The second and third COMMENTS are separately stated residue-pattern questions. The source version presents the first claim as a conjecture, and the pinned TrureTuring declaration provides the prior proof.",
+  "source_digest": "3d86c439d097f72b9a9bc179dbf7d949ceebbd9e8a27d6b1177c1a4506bc708b",
+  "target_id": "proposition"
+}
