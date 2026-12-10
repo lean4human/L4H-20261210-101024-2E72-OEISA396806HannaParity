@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101024-2E72-OEISA396806HannaParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the coefficients of OEIS A396806 in the exponential generating function\n\n$$A(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!},\\qquad A(x)=x\\exp\\!\\left(A^{\\circ 6}(x)\\right).$$\n\nProve that for every positive integer $n$, $a(n)$ is odd if and only if $n$ is odd.",
+          "title": "Hanna’s parity conjecture for OEIS A396806",
+          "value": "The conjecture determines the parity of every positive-degree exponential generating-function coefficient of this implicit series."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 OEIS A396806 的数列项，其指数生成函数满足\n\n$$A(x)=\\sum_{n\\ge 1}a(n)\\frac{x^n}{n!},\\qquad A(x)=x\\exp\\!\\left(A^{\\circ 6}(x)\\right).$$\n\n证明对每个正整数 $n$，$a(n)$ 为奇数当且仅当 $n$ 为奇数。",
+          "title": "Hanna 的 OEIS A396806 奇偶性猜想",
+          "value": "该猜想确定了这个隐式级数在每个正次数处的指数生成函数系数的奇偶性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A396806, COMMENTS, first conjecture. FORMULA, opening line and equation (1.b) for the exponential generating function and iteration convention. OFFSET starts at 1.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A396806. TrureTuring’s IterateExponentialParity.parity_iterate_six proves the parity of the coefficients of AK 6. Its A_equation and fixed_unique identify AK 6 with the exponential generating function in the entry.",
+        "revision": "b93c981a623b880528f0b1673134f07c8ae8acb1",
+        "sha256": "3d86c439d097f72b9a9bc179dbf7d949ceebbd9e8a27d6b1177c1a4506bc708b"
+      },
+      "state": "preparing",
+      "target_digest": "5fa911e661fac472bda6bdccc063c4063ef18a5229a69610beb007f7385da171"
+    }
+  }
 }
